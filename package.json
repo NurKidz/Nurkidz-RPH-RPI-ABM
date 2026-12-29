@@ -1,0 +1,20 @@
+{
+  "name": "nurkidz-portal",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Portal Nur Kidz — RPI, RPH EDU, RPH OT & BBM (Cloudflare Workers + D1 + R2)",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply nurkidz --local",
+    "db:migrate:remote": "wrangler d1 migrations apply nurkidz --remote",
+    "cf-typegen": "wrangler types"
+  },
+  "dependencies": {
+    "hono": "^4.6.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

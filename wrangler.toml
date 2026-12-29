@@ -1,0 +1,31 @@
+# ---------------------------------------------------------------------------
+# Portal Nur Kidz — Cloudflare Workers configuration
+# ---------------------------------------------------------------------------
+# After you create your D1 database (see SETUP.md, Step 6), paste its id into
+# "database_id" below. Everything else can stay as-is.
+# ---------------------------------------------------------------------------
+
+name = "nurkidz-portal"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+# D1 database (the SQL database that stores students, users, records, etc.)
+[[d1_databases]]
+binding = "DB"                 # the code refers to the database as env.DB
+database_name = "nurkidz"
+database_id = "e59290a0-0a33-48d0-be60-ee753c5ca479"
+migrations_dir = "migrations"
+
+# R2 bucket (object storage for the BBM uploaded files — PDF/DOCX/images)
+[[r2_buckets]]
+binding = "BBM_FILES"          # the code refers to the bucket as env.BBM_FILES
+bucket_name = "nurkidz-bbm"
+
+# Static files (served from the ./public folder, e.g. /logo.png)
+[assets]
+directory = "./public"
+
+# Non-secret settings. SESSION_SECRET is a SECRET — do NOT put it here.
+# Set it with:  npx wrangler secret put SESSION_SECRET
+[vars]
+APP_NAME = "Portal Nur Kidz"
